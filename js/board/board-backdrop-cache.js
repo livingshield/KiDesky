@@ -121,7 +121,17 @@
                 ? window.PRS_I18n.getLanguage()
                 : "cs";
             var bgUrl = (this.graphicsConfig && this.graphicsConfig.boardBgUrl) || "";
-            return [th, night, qual, seed, decLen, hearts, lang, bgUrl].join("|");
+            var rivSig = (board && Array.isArray(board.rivers))
+                ? board.rivers.map(function (rv) {
+                    return (rv && rv.width ? rv.width : 0) + ":" + (rv && rv.customWidth ? rv.customWidth : 0) + ":" + (rv && rv.path ? rv.path.length : 0);
+                }).join(",")
+                : "";
+            var bioSig = (board && Array.isArray(board.biomeZones))
+                ? board.biomeZones.length + ":" + board.biomeZones.map(function (bz) {
+                    return (bz && bz.biome ? bz.biome[0] : "") + Math.round(bz.x || 0) + "x" + Math.round(bz.y || 0) + "r" + Math.round(bz.r || 0);
+                }).join(",")
+                : "";
+            return [th, night, qual, seed, decLen, hearts, lang, bgUrl, rivSig, bioSig].join("|");
         },
 
         renderBakedBackdropImageHTML: function (blobUrl) {

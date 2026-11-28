@@ -163,8 +163,8 @@
                     existingIdx = i;
                     break;
                 }
-            }
-
+            }            var cleanBoard = JSON.parse(JSON.stringify(board));
+            delete cleanBoard._decorDirty;
             var entry = {
                 id: (existingIdx !== -1) ? list[existingIdx].id : ("map_" + Date.now()),
                 code: board.seedCode || ("KID-" + seed),
@@ -172,7 +172,7 @@
                 seed: seed,
                 nodeCount: nodeCount,
                 recipe: recipe,
-                customBoard: JSON.parse(JSON.stringify(board)),
+                customBoard: cleanBoard,
                 savedAt: new Date().toLocaleString("cs-CZ")
             };
 
@@ -180,6 +180,7 @@
                 list.splice(existingIdx, 1);
             }
             list.unshift(entry);
+            if (list.length > 25) list = list.slice(0, 25);
 
             try { localStorage.setItem("prs_saved_maps", JSON.stringify(list)); } catch (e) { }
 

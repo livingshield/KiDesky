@@ -89,6 +89,13 @@
                 });
             }
         } else {
+            if (window.PRS_MapEditor && window.PRS_MapEditor.board) {
+                var syncedBoard = JSON.parse(JSON.stringify(window.PRS_MapEditor.board));
+                this._currentMapStudioBoard = syncedBoard;
+                this._customProceduralBoard = syncedBoard;
+                this.mapStudioBoard = syncedBoard;
+                this.updateMapStudioPreview(true);
+            }
             eView.style.display = "none";
             rView.style.display = "grid";
             if (footer) {
@@ -189,7 +196,7 @@
         });
     },
 
-    openMapStudioModal: function (initialSeed, initialRecipe) {
+    openMapStudioModal: function (initialSeed, initialRecipe, initialCustomBoard) {
         this.refreshMapStudioSelectOptions();
         this.mapStudioSeed = initialSeed || this.currentBoardSeed || Math.floor(Math.random() * 899999 + 100000);
         if (initialRecipe && window.KiDeskyMapGenerator) {
@@ -206,8 +213,17 @@
             }
             this.syncMapStudioInputsFromRecipe();
             this.renderSavedMapsInStudio();
-            this.updateMapStudioPreview();
-            this.switchMapStudioTab("recipe");
+            if (initialCustomBoard) {
+                var clonedInit = JSON.parse(JSON.stringify(initialCustomBoard));
+                this._currentMapStudioBoard = clonedInit;
+                this._customProceduralBoard = clonedInit;
+                this.mapStudioBoard = clonedInit;
+                this.updateMapStudioPreview(true);
+                this.switchMapStudioTab(clonedInit.isCustomWysiwyg ? "editor" : "recipe");
+            } else {
+                this.updateMapStudioPreview(false);
+                this.switchMapStudioTab("recipe");
+            }
         }
     },
 
@@ -512,6 +528,12 @@
             }
         }
 
+        var clonedCustomBoard = null;
+        if (this._currentMapStudioBoard && this._currentMapStudioBoard.isCustomWysiwyg) {
+            clonedCustomBoard = JSON.parse(JSON.stringify(this._currentMapStudioBoard));
+            delete clonedCustomBoard._decorDirty;
+        }
+
         var entry = {
             id: (existingIdx !== -1) ? list[existingIdx].id : ("map_" + Date.now()),
             seedCode: code,
@@ -519,6 +541,7 @@
             name: chosenName,
             nodeCount: this._currentMapStudioBoard.nodes ? this._currentMapStudioBoard.nodes.length : 96,
             recipe: clonedRecipe,
+            customBoard: clonedCustomBoard,
             savedAt: new Date().toLocaleDateString("cs-CZ")
         };
 
@@ -553,6 +576,7 @@
         if (item.customBoard) {
             this._customProceduralBoard = JSON.parse(JSON.stringify(item.customBoard));
             this._currentMapStudioBoard = this._customProceduralBoard;
+            this.mapStudioBoard = this._customProceduralBoard;
             if (window.PRS_BoardBuilder) {
                 if (typeof window.PRS_BoardBuilder.computeRiverBridges === "function") {
                     window.PRS_BoardBuilder.computeRiverBridges(this._customProceduralBoard);
@@ -570,27 +594,34 @@
                 window.PRS_MapEditor.normalizeBoardForEngine(this._customProceduralBoard);
                 window.PRS_MapEditor.normalizeBoardForEngine(this._currentMapStudioBoard);
             }
-            this.updateMapStudioPreview();
+            this.updateMapStudioPreview(true);
+            if (this._mapStudioActiveTab === "editor" && window.PRS_MapEditor && typeof window.PRS_MapEditor.init === "function") {
+                window.PRS_MapEditor.init(this._currentMapStudioBoard);
+            }
             KiDeskyToast.show("🗺️ Načtena vlastní šablona: " + (item.name || item.seedCode), "good");
         } else if (item.recipe && window.KiDeskyMapGenerator) {
             this.customBoardRecipe = window.KiDeskyMapGenerator.normalizeRecipe(item.recipe, this.mapStudioSeed);
             if (item.name) this.customBoardRecipe.customName = item.name;
             this._currentMapStudioBoard = window.KiDeskyMapGenerator.compileDynamicRecipe(this.customBoardRecipe, this.mapStudioSeed);
             this._customProceduralBoard = this._currentMapStudioBoard;
-        if (window.PRS_BoardBuilder) {
-            if (typeof window.PRS_BoardBuilder.computeRiverBridges === "function") {
-                window.PRS_BoardBuilder.computeRiverBridges(this._customProceduralBoard);
+            this.mapStudioBoard = this._currentMapStudioBoard;
+            if (window.PRS_BoardBuilder) {
+                if (typeof window.PRS_BoardBuilder.computeRiverBridges === "function") {
+                    window.PRS_BoardBuilder.computeRiverBridges(this._customProceduralBoard);
+                }
+                if ((!this._customProceduralBoard.decorations || this._customProceduralBoard.decorations.length === 0) && typeof window.PRS_BoardBuilder.generateBoardDecorations === "function") {
+                    window.PRS_BoardBuilder.generateBoardDecorations(this._customProceduralBoard, this.mapStudioSeed);
+                }
             }
-            if ((!this._customProceduralBoard.decorations || this._customProceduralBoard.decorations.length === 0) && typeof window.PRS_BoardBuilder.generateBoardDecorations === "function") {
-                window.PRS_BoardBuilder.generateBoardDecorations(this._customProceduralBoard, newSeed);
+            if (window.PRS_MapEditor && typeof window.PRS_MapEditor.normalizeBoardForEngine === "function") {
+                window.PRS_MapEditor.normalizeBoardForEngine(this._customProceduralBoard);
+                window.PRS_MapEditor.normalizeBoardForEngine(this._currentMapStudioBoard);
             }
-        }
-        if (window.PRS_MapEditor && typeof window.PRS_MapEditor.normalizeBoardForEngine === "function") {
-            window.PRS_MapEditor.normalizeBoardForEngine(this._customProceduralBoard);
-            window.PRS_MapEditor.normalizeBoardForEngine(this._currentMapStudioBoard);
-        }
             this.syncMapStudioInputsFromRecipe();
-            this.updateMapStudioPreview();
+            this.updateMapStudioPreview(true);
+            if (this._mapStudioActiveTab === "editor" && window.PRS_MapEditor && typeof window.PRS_MapEditor.init === "function") {
+                window.PRS_MapEditor.init(this._currentMapStudioBoard);
+            }
             KiDeskyToast.show("🗺️ Načtena vlastní šablona: " + (item.name || item.seedCode), "good");
         } else if (item.seedCode) {
             this.applySeedCodeToStudio(item.seedCode);
@@ -631,7 +662,7 @@
         try { list = JSON.parse(localStorage.getItem("prs_saved_maps") || "[]"); } catch (e) { list = []; }
         var item = list[idx];
         if (!item) return;
-        this.openMapStudioModal(item.seed, item.recipe);
+        this.openMapStudioModal(item.seed, item.recipe, item.customBoard || null);
     },
 
     deleteSavedFavoriteMap: function (idx, ev) {
@@ -670,12 +701,14 @@
         wrap.innerHTML = html;
     },
 
-    updateMapStudioPreview: function () {
+    updateMapStudioPreview: function (useExistingBoard) {
         if (!window.KiDeskyMapGenerator) return;
         this.ensureMapStudioRecipe();
         this.customBoardRecipe.seed = this.mapStudioSeed;
 
-        var board = window.KiDeskyMapGenerator.compileDynamicRecipe(this.customBoardRecipe, this.mapStudioSeed);
+        var board = (useExistingBoard && this._currentMapStudioBoard)
+            ? this._currentMapStudioBoard
+            : window.KiDeskyMapGenerator.compileDynamicRecipe(this.customBoardRecipe, this.mapStudioSeed);
         this._currentMapStudioBoard = board;
         this.mapStudioOptions = board.generatorOptions || {};
 

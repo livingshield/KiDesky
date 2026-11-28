@@ -60,26 +60,8 @@ window.PRS_BoardBuilder = {
         var board = null;
         var dbTpl = (templateCode && this.dbTemplatesMap) ? this.dbTemplatesMap[templateCode] : null;
 
-        // 0. Pokud je přímo předán hotový objekt vlastního plánu (např. z WYSIWYG editoru)
-        if (options.customBoard) {
-            board = JSON.parse(JSON.stringify(options.customBoard));
-            board.code = templateCode || "custom_dynamic";
-        }
-        // 1. Pokud je předán vlastní dynamický recept (custom_dynamic nebo options.customRecipe)
-        if (templateCode === "custom_dynamic" || options.customRecipe) {
-            var recipeObj = options.customRecipe || (window.PRS_App && window.PRS_App.customBoardRecipe) || window.KiDeskyMapGenerator.DEFAULT_RECIPE;
-            if (typeof recipeObj === "string") {
-                try { recipeObj = JSON.parse(recipeObj); } catch (e) { recipeObj = window.KiDeskyMapGenerator.DEFAULT_RECIPE; }
-            }
-            seed = recipeObj.seed || seed;
-            board = window.KiDeskyMapGenerator.compileDynamicRecipe(recipeObj, seed);
-            board.code = "custom_dynamic";
-            if (recipeObj.customName) {
-                board.name = recipeObj.customName;
-            }
-        }
-        // 1b. Pokud jde o uložený dynamický plán z mých šablon (saved_map_X)
-        else if (templateCode && String(templateCode).indexOf("saved_map_") === 0) {
+        // 0. Pokud jde o uložený dynamický plán z mých šablon (saved_map_X), má vždy přednost před zbytkovým stavem v paměti
+        if (templateCode && String(templateCode).indexOf("saved_map_") === 0) {
             var sIdx = parseInt(String(templateCode).replace("saved_map_", ""), 10);
             var savedList = [];
             try { savedList = JSON.parse(localStorage.getItem("prs_saved_maps") || "[]"); } catch (e) { savedList = []; }
@@ -97,8 +79,26 @@ window.PRS_BoardBuilder = {
                 }
             }
         }
+        // 1. Pokud je přímo předán hotový objekt vlastního plánu (např. z WYSIWYG editoru)
+        if (!board && options.customBoard) {
+            board = JSON.parse(JSON.stringify(options.customBoard));
+            board.code = templateCode || "custom_dynamic";
+        }
+        // 1b. Pokud je předán vlastní dynamický recept (custom_dynamic nebo options.customRecipe)
+        else if (!board && (templateCode === "custom_dynamic" || options.customRecipe)) {
+            var recipeObj = options.customRecipe || (window.PRS_App && window.PRS_App.customBoardRecipe) || window.KiDeskyMapGenerator.DEFAULT_RECIPE;
+            if (typeof recipeObj === "string") {
+                try { recipeObj = JSON.parse(recipeObj); } catch (e) { recipeObj = window.KiDeskyMapGenerator.DEFAULT_RECIPE; }
+            }
+            seed = recipeObj.seed || seed;
+            board = window.KiDeskyMapGenerator.compileDynamicRecipe(recipeObj, seed);
+            board.code = "custom_dynamic";
+            if (recipeObj.customName) {
+                board.name = recipeObj.customName;
+            }
+        }
         // 2. Pokud jde o administrátorem uložený předdefinovaný plán v databázi (není vestavěný)
-        else if (dbTpl && !dbTpl.isBuiltIn) {
+        else if (!board && dbTpl && !dbTpl.isBuiltIn) {
             seed = dbTpl.seed || seed;
             var parsedGraph = null;
             if (dbTpl.graphJson && typeof dbTpl.graphJson === "string" && dbTpl.graphJson.length > 20) {
