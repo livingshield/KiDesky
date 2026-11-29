@@ -260,13 +260,23 @@
         var htmlBtns = [];
 
         if (pa.canResolveQuest && pa.questCard) {
-
-            htmlBtns.push('<button class="mobile-btn-primary" style="background:linear-gradient(135deg, #ef4444, #b91c1c); color:#fff; border-color:#fca5a5;" onclick="PRS_App.handleResolveQuest()">⚔️ ZAÚTOČIT NA BESTII (' + this.escapeHtml(pa.questCard.name) + ')</button>');
-
+            var tQDock = window.PRS_I18n ? function (k, p2, d) { return window.PRS_I18n.t(k, p2, d); } : function (k, p2, d) { return d; };
+            var estQ = (window.PRS_GameEngine && typeof window.PRS_GameEngine.estimateQuestWinRate === 'function')
+                ? window.PRS_GameEngine.estimateQuestWinRate(this.state, player, pa.questCard)
+                : { winRate: 50 };
+            var winPct = estQ.winRate;
+            var atkGrad = (winPct >= 65)
+                ? 'linear-gradient(135deg, #10b981, #059669); color:#fff; border-color:#6ee7b7;'
+                : ((winPct >= 35)
+                    ? 'linear-gradient(135deg, #f59e0b, #d97706); color:#fff; border-color:#fde68a;'
+                    : 'linear-gradient(135deg, #ef4444, #b91c1c); color:#fff; border-color:#fca5a5;');
+            var atkTxt = tQDock("hud.mobile_dock.attack_quest", { pct: winPct, name: pa.questCard.name }, "⚔️ ZAÚTOČIT (" + winPct + " %) • " + pa.questCard.name);
+            htmlBtns.push('<button class="mobile-btn-primary" style="background:' + atkGrad + '" onclick="PRS_App.handleResolveQuest()">' + this.escapeHtml(atkTxt) + '</button>');
             if (pa.questCard.questTier === "U2" || pa.questCard.questTier === "U3") {
-                htmlBtns.push('<button class="mobile-btn-primary" style="background:linear-gradient(135deg, #475569, #334155); color:#fff; border-color:#94a3b8; margin-top:4px;" onclick="PRS_App.handleRetreatFromQuest()">🛡️ Taktický ústup (' + (pa.questCard.questTier === "U3" ? '800' : '400') + ' zl.)</button>');
+                var retCost = (pa.questCard.questTier === "U3") ? 800 : 400;
+                var retTxt = tQDock("hud.mobile_dock.retreat_quest", { cost: retCost }, "🛡️ Taktický ústup (" + retCost + " zl.)");
+                htmlBtns.push('<button class="mobile-btn-primary" style="background:linear-gradient(135deg, #475569, #334155); color:#fff; border-color:#94a3b8; margin-top:4px;" onclick="PRS_App.handleRetreatFromQuest()">' + this.escapeHtml(retTxt) + '</button>');
             }
-
         } else if (pa.canResolveFestival) {
 
             htmlBtns.push('<button class="mobile-btn-primary" style="background:linear-gradient(135deg, #ec4899, #be185d); color:#fff; border-color:#fbcfe8;" onclick="PRS_App.handleResolveFestival()">🏆 VYHODNOTIT SLAVNOST (💖)</button>');

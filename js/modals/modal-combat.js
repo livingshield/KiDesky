@@ -75,6 +75,14 @@
 
     _notifyQuestDuelOutcome: function (res) {
 
+        if (res && typeof this.triggerHudJuice === 'function') {
+            if (res.won) {
+                var jText = '+' + (res.goldWon || 0) + ' zl.' + (res.heartsWon > 0 ? (' | +' + res.heartsWon + ' 💖') : '');
+                this.triggerHudJuice('win', jText);
+            } else {
+                this.triggerHudJuice('loss', '💀 ' + (res.questName || 'Porážka'));
+            }
+        }
         if (res && res.won) {
 
             if (window.PRS_Audio) window.PRS_Audio.playFanfare();
@@ -817,10 +825,10 @@
         this.renderGameScreen();
 
         this.saveSessionAuto();
+        if (typeof this.scheduleAutoEndTurnIfEmpty === 'function') this.scheduleAutoEndTurnIfEmpty();
 
     },
 
-    
     handlePlayerDuel: function (targetIdx) {
 
         var res = window.PRS_GameEngine.executePlayerDuel(this.state, targetIdx);
@@ -831,6 +839,10 @@
 
             this.saveSessionAuto();
 
+            if (typeof this.triggerHudJuice === "function") {
+                var dWon = Boolean(res.won || (res.winnerIndex !== undefined && res.winnerIndex === this.state.currentPlayerIndex));
+                this.triggerHudJuice(dWon ? "win" : "loss", dWon ? "⚔️ Vítězný duel!" : "🛡️ Duel prohrán");
+            }
             this.showDuelResultModal(res, "duel");
 
         }

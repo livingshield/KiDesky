@@ -1898,6 +1898,29 @@ window.PRS_App = {
 
     },
 
+    triggerHudJuice: function (kind, text) {
+        if (typeof document === "undefined") return;
+        if (typeof this.getGraphicsQuality === "function" && this.getGraphicsQuality() === "low") return;
+        var pulseId = (kind === 'gold') ? 'mobile-dock-gold' : ((kind === 'heart' || kind === 'win') ? 'mobile-dock-hearts' : null);
+        if (pulseId) {
+            var pulseEl = document.getElementById(pulseId);
+            if (pulseEl && pulseEl.classList) {
+                pulseEl.classList.remove('prs-stat-pulse');
+                void pulseEl.offsetWidth;
+                pulseEl.classList.add('prs-stat-pulse');
+                setTimeout(function () { if (pulseEl && pulseEl.classList) pulseEl.classList.remove('prs-stat-pulse'); }, 480);
+            }
+        }
+        if (!text) return;
+        var host = document.getElementById('board-viewport-wrap') || document.body;
+        if (!host || typeof document.createElement !== 'function') return;
+        var pop = document.createElement('div');
+        pop.className = 'prs-juice-pop prs-juice-' + (kind || 'win');
+        pop.textContent = String(text);
+        if (host.appendChild) host.appendChild(pop);
+        setTimeout(function () { if (pop && pop.parentNode) pop.parentNode.removeChild(pop); }, 1080);
+    },
+
     toggleAutoEndTurn: function (checked) {
 
         this.autoEndEmptyTurn = Boolean(checked);

@@ -686,7 +686,9 @@ window.PRS_I18N["cs"] = {
       "camera_title": "Přiblížit figurku / Celá mapa",
       "context_roll": "🎲 {tile} • Vyber tempo a hoď",
       "context_free_tile": "🏰 {tile} • Volné za {price} zl.",
-      "context_auto_end": "Tah se dokončí automaticky"
+      "context_auto_end": "Tah se dokončí automaticky",
+      "attack_quest": "⚔️ ZAÚTOČIT ({pct} %) • {name}",
+      "retreat_quest": "🛡️ Taktický ústup ({cost} zl.)"
     },
     "dice_roll_prefix": "🎲 Hod kostkou: <strong>{roll}</strong>",
     "buying_tile_proc": "⏳ Kupuji pole...",
@@ -2316,6 +2318,90 @@ window.PRS_I18N["cs"] = {
           "desc": "Místo lektvaru rozdáš 400 zl. poddaným. Lid tě velebí a princezna ti posílá vzkaz (+1,0 💖)!"
         }
       ]
+    },
+    "ch_58": {
+          "title": "Dračí vejce v horské soutěsce",
+          "text": "Pod skalním převisem jsi našel vzácné drakonečkové vejce. Vezmeš ho pod ochranu dvora, nebo prodáš sběrateli?",
+          "options": [
+                {
+                      "title": "Odevzdat vejce princezně (900 zl. doprovod)",
+                      "desc": "Najmeš ozbrojený doprovod za 900 zl. a předáš vzácný dar (+1,5 💖)!"
+                },
+                {
+                      "title": "Prodat vejce alchymistům (+1 100 zl.)",
+                      "desc": "Získáš pohotových +1 100 zl. na nákup výzbroje."
+                }
+          ]
+    },
+    "ch_59": {
+          "title": "Přepadení loupežníků na rozcestí",
+          "text": "Tlupa lapků zatarasila úvoz a požaduje výkupné za tichý průchod.",
+          "options": [
+                {
+                      "title": "Rozehnat lapky a zabavit kořist (+1 400 zl.)",
+                      "desc": "Vybojuješ +1 400 zl., ale v šarvátce utrpíš drobné šrámy (-0,5 💖)."
+                },
+                {
+                      "title": "Zaplatit výkupné pro kupce (500 zl.)",
+                      "desc": "Ochráníš karavanu za 500 zl. a získáš vděk i +0,5 💖."
+                }
+          ]
+    },
+    "ch_60": {
+          "title": "Tajný noční turnaj v podhradí",
+          "text": "Rytíři se sjeli k neoficiálnímu půlnočnímu kolbišti pod pochodněmi.",
+          "options": [
+                {
+                      "title": "Vstoupit do kolbiště (800 zl.)",
+                      "desc": "Zaplatíš startovné 800 zl. a oslníš publikum odvahou (+1,5 💖)!"
+                },
+                {
+                      "title": "Vsadit na favorita z hlediště (+700 zl.)",
+                      "desc": "Bez rizika shrábneš sázku +700 zl."
+                }
+          ]
+    },
+    "ch_61": {
+          "title": "Ztracená královská korouhev",
+          "text": "U říčního brodu nacházíš zablácenou standartu královské gardy.",
+          "options": [
+                {
+                      "title": "Osobně vrátit korouhev na hrad",
+                      "desc": "Velitel stráží hlásí tvou věrnost přímo princezně (+1,0 💖)."
+                },
+                {
+                      "title": "Přijmout nálezné od pokladníka (+1 200 zl.)",
+                      "desc": "Vybereš tučnou peněžitou odměnu +1 200 zl."
+                }
+          ]
+    },
+    "ch_62": {
+          "title": "Sázka s potulným šermířem",
+          "text": "Vyhlášený duelant tě zve k přátelskému souboji o zlatý pohár nebo výměnu zkušeností.",
+          "options": [
+                {
+                      "title": "Vsadit 600 zl. na čestnou exhibici",
+                      "desc": "Krásný šermířský duel nadchne šlechtu (+1,0 💖)!"
+                },
+                {
+                      "title": "Vyučovat panošům šerm (+600 zl.)",
+                      "desc": "Za cenné rady si odneseš +600 zl."
+                }
+          ]
+    },
+    "ch_63": {
+          "title": "Hořící mlýn u řeky",
+          "text": "Z vesnického mlýna stoupá dým a mlynář volá o pomoc s pytli mouky!",
+          "options": [
+                {
+                      "title": "Pomoci uhasit mlýn (400 zl. na vědra a lid)",
+                      "desc": "Za 400 zl. zorganizuješ záchranu – celý kraj opěvuje tvé srdce (+1,5 💖)!"
+                },
+                {
+                      "title": "Odvézt nepoškozené vozy do bezpečí (+900 zl.)",
+                      "desc": "Mlynář tě štědře odmění za zachráněný náklad (+900 zl.)."
+                }
+          ]
     },
     "ch_ball_1": {
       "title": "Dvorský bál v Růžovém sále",

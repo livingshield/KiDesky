@@ -683,7 +683,9 @@ window.PRS_I18N.sk = {
       "camera_title": "Priblížiť figúrku / Celá mapa",
       "context_roll": "🎲 {tile} • Vyber tempo a hoď",
       "context_free_tile": "🏰 {tile} • Voľné za {price} zl.",
-      "context_auto_end": "Ťah sa dokončí automaticky"
+      "context_auto_end": "Ťah sa dokončí automaticky",
+      "attack_quest": "⚔️ ZAÚTOČIŤ ({pct} %) • {name}",
+      "retreat_quest": "🛡️ Taktický ústup ({cost} zl.)"
     },
     "dice_roll_prefix": "🎲 Hod kockou: <strong>{roll}</strong>",
     "buying_tile_proc": "⏳ Kupujem pole...",
@@ -2313,6 +2315,90 @@ window.PRS_I18N.sk = {
           "desc": "Namiesto elixíru rozdáš 400 zl. poddaným. Ľud ťa velebí a princezná ti posiela odkaz (+1,0 💖)!"
         }
       ]
+    },
+    "ch_58": {
+          "title": "Dračie vajce v horskej tiesňave",
+          "text": "Pod skalným previsom nájdeš vzácne dračie vajce. Odovzdáš ho dvoru alebo predáš zberateľom?",
+          "options": [
+                {
+                      "title": "Odovzdať vajce princeznej (900 zl. sprievod)",
+                      "desc": "Najmeš ozbrojený sprievod za 900 zl. a odovzdáš vzácny dar (+1,5 💖)!"
+                },
+                {
+                      "title": "Predať vajce alchymistom (+1 100 zl.)",
+                      "desc": "Získaš rýchlych +1 100 zl. na nákup výzbroje."
+                }
+          ]
+    },
+    "ch_59": {
+          "title": "Prepadnutie zbojníkov na rázcestí",
+          "text": "Tlupa zbojníkov zatarasila priesmyk a žiada výkupné.",
+          "options": [
+                {
+                      "title": "Rozohnať zbojníkov a zobrať korisť (+1 400 zl.)",
+                      "desc": "Vybojuješ +1 400 zl., no v šarvátke utrpíš drobné šrámy (-0,5 💖)."
+                },
+                {
+                      "title": "Zaplatiť výkupné za kupcov (500 zl.)",
+                      "desc": "Ochrániš karavánu za 500 zl. a získaš +0,5 💖."
+                }
+          ]
+    },
+    "ch_60": {
+          "title": "Tajný nočný turnaj v podhradí",
+          "text": "Rytieri sa zišli pod fakľami na neoficiálnom polnočnom kolbišti.",
+          "options": [
+                {
+                      "title": "Vstúpiť do kolbišťa (800 zl.)",
+                      "desc": "Zaplatíš štartovné 800 zl. a oslníš odvahou (+1,5 💖)!"
+                },
+                {
+                      "title": "Staviť na favorita z hľadiska (+700 zl.)",
+                      "desc": "Bez rizika zhrabneš stávku +700 zl."
+                }
+          ]
+    },
+    "ch_61": {
+          "title": "Stratená kráľovská zástava",
+          "text": "Pri riečnom brode nachádzaš zablatenú štandardu kráľovskej stráže.",
+          "options": [
+                {
+                      "title": "Osobne vrátiť zástavu na hrad",
+                      "desc": "Veliteľ stráží hlási tvoju vernosť priamo princeznej (+1,0 💖)."
+                },
+                {
+                      "title": "Prijať nálezné od pokladníka (+1 200 zl.)",
+                      "desc": "Vyberieš si tučnú peňažnú odmenu +1 200 zl."
+                }
+          ]
+    },
+    "ch_62": {
+          "title": "Stávka s potulným šermiarom",
+          "text": "Vychýrený duelant ťa pozýva na priateľský exhibičný súboj.",
+          "options": [
+                {
+                      "title": "Staviť 600 zl. na čestnú exhibíciu",
+                      "desc": "Krásny šermiarsky duel nadchne šľachtu (+1,0 💖)!"
+                },
+                {
+                      "title": "Vyučovať pážatá šerm (+600 zl.)",
+                      "desc": "Za cenné rady si odnesieš +600 zl."
+                }
+          ]
+    },
+    "ch_63": {
+          "title": "Horiaci mlyn pri rieke",
+          "text": "Z dedinského mlyna stúpa dym a mlynár volá o pomoc!",
+          "options": [
+                {
+                      "title": "Pomôcť uhasiť mlyn (400 zl. na vedrá a ľud)",
+                      "desc": "Za 400 zl. zorganizuješ záchranu – celý kraj oslavuje tvoje srdce (+1,5 💖)!"
+                },
+                {
+                      "title": "Odviezť nepoškodené vozy do bezpečia (+900 zl.)",
+                      "desc": "Mlynár ťa štedro odmení (+900 zl.)."
+                }
+          ]
     },
     "ch_ball_1": {
       "title": "Dvorský bál v Ružovej sále",

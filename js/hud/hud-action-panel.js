@@ -681,7 +681,7 @@
 
                 '<button id="btn-duel-attack" class="duel-attack-action-btn" onclick="PRS_App.handleResolveQuest()">' +
 
-                '  ⚔️ HODIT KOSTKOU A ZAÚTOČIT!' +
+                '  ⚔️ HODIT KOSTKOU A ZAÚTOČIT (' + winRate + ' %)!' +
 
                 '</button>' +
 

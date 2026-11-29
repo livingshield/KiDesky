@@ -15,6 +15,11 @@
         var player = this.state.players[this.state.currentPlayerIndex];
 
         var res = window.PRS_GameEngine.chooseChanceDilemma(this.state, player, optionIndex);
+        if (res && typeof this.triggerHudJuice === "function") {
+            var jKind = (res.gainHearts || res.lossHearts) ? (res.lossHearts && !res.gainHearts ? "loss" : "heart") : "gold";
+            var jLbl = (res.gainHearts ? ("+" + res.gainHearts + " 💖") : (res.gainGold ? ("+" + res.gainGold + " zl.") : (res.message || "")));
+            if (jLbl) this.triggerHudJuice(jKind, jLbl);
+        }
 
         if (window.PRS_Audio) window.PRS_Audio.playItem();
 

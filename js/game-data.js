@@ -1154,6 +1154,54 @@ window.PRS_CHANCE_CARDS = [
             { id: "opt_alms", title: "Podarovat chudé v podhradí", icon: "🤲", costGold: 400, gainHearts: 1.0, desc: "Místo lektvaru rozdáš 400 zl. poddaným. Lid tě velebí a princezna ti posílá vzkaz (+1,0 💖)!" }
         ]
     },
+        {
+        id: "ch_58", category: "dilemma", title: "Dračí vejce v horské soutěsce", icon: "🥚",
+        text: "Pod skalním převisem jsi našel vzácné drakonečkové vejce. Vezmeš ho pod ochranu dvora, nebo prodáš sběrateli?",
+        options: [
+            { id: "opt_egg_claim", title: "Odevzdat vejce princezně (900 zl. doprovod)", icon: "💖", costGold: 900, gainHearts: 1.5, desc: "Najmeš ozbrojený doprovod za 900 zl. a předáš vzácný dar (+1,5 💖)!" },
+            { id: "opt_egg_sell", title: "Prodat vejce alchymistům (+1 100 zl.)", icon: "🪙", gainGold: 1100, desc: "Získáš pohotových +1 100 zl. na nákup výzbroje." }
+        ]
+    },
+    {
+        id: "ch_59", category: "dilemma", title: "Přepadení loupežníků na rozcestí", icon: "🗡️",
+        text: "Tlupa lapků zatarasila úvoz a požaduje výkupné za tichý průchod.",
+        options: [
+            { id: "opt_bandits_fight", title: "Rozehnat lapky a zabavit kořist (+1 400 zl.)", icon: "⚔️", gainGold: 1400, lossHearts: 0.5, desc: "Vybojuješ +1 400 zl., ale v šarvátce utrpíš drobné šrámy (-0,5 💖)." },
+            { id: "opt_bandits_shield", title: "Zaplatit výkupné pro kupce (500 zl.)", icon: "🛡️", costGold: 500, gainHearts: 0.5, desc: "Ochráníš karavanu za 500 zl. a získáš vděk i +0,5 💖." }
+        ]
+    },
+    {
+        id: "ch_60", category: "dilemma", title: "Tajný noční turnaj v podhradí", icon: "🌙",
+        text: "Rytíři se sjeli k neoficiálnímu půlnočnímu kolbišti pod pochodněmi.",
+        options: [
+            { id: "opt_night_joust", title: "Vstoupit do kolbiště (800 zl.)", icon: "🏇", costGold: 800, gainHearts: 1.5, desc: "Zaplatíš startovné 800 zl. a oslníš publikum odvahou (+1,5 💖)!" },
+            { id: "opt_night_watch", title: "Vsadit na favorita z hlediště (+700 zl.)", icon: "🪙", gainGold: 700, desc: "Bez rizika shrábneš sázku +700 zl." }
+        ]
+    },
+    {
+        id: "ch_61", category: "dilemma", title: "Ztracená královská korouhev", icon: "🚩",
+        text: "U říčního brodu nacházíš zablácenou standartu královské gardy.",
+        options: [
+            { id: "opt_banner_return", title: "Osobně vrátit korouhev na hrad", icon: "💖", gainHearts: 1.0, desc: "Velitel stráží hlásí tvou věrnost přímo princezně (+1,0 💖)." },
+            { id: "opt_banner_reward", title: "Přijmout nálezné od pokladníka (+1 200 zl.)", icon: "🪙", gainGold: 1200, desc: "Vybereš tučnou peněžitou odměnu +1 200 zl." }
+        ]
+    },
+    {
+        id: "ch_62", category: "dilemma", title: "Sázka s potulným šermířem", icon: "🤺",
+        text: "Vyhlášený duelant tě zve k přátelskému souboji o zlatý pohár nebo výměnu zkušeností.",
+        options: [
+            { id: "opt_fencer_duel", title: "Vsadit 600 zl. na čestnou exhibici", icon: "⚔️", costGold: 600, gainHearts: 1.0, desc: "Krásný šermířský duel nadchne šlechtu (+1,0 💖)!" },
+            { id: "opt_fencer_tip", title: "Vyučovat panošům šerm (+600 zl.)", icon: "🪙", gainGold: 600, desc: "Za cenné rady si odneseš +600 zl." }
+        ]
+    },
+    {
+        id: "ch_63", category: "dilemma", title: "Hořící mlýn u řeky", icon: "🔥",
+        text: "Z vesnického mlýna stoupá dým a mlynář volá o pomoc s pytli mouky!",
+        options: [
+            { id: "opt_mill_rescue", title: "Pomoci uhasit mlýn (400 zl. na vědra a lid)", icon: "💖", costGold: 400, gainHearts: 1.5, desc: "Za 400 zl. zorganizuješ záchranu – celý kraj opěvuje tvé srdce (+1,5 💖)!" },
+            { id: "opt_mill_guard", title: "Odvézt nepoškozené vozy do bezpečí (+900 zl.)", icon: "🪙", gainGold: 900, desc: "Mlynář tě štědře odmění za zachráněný náklad (+900 zl.)." }
+        ]
+    },
     // --- KARTY PRO TANEC & SPOLEČENSKÝ ŽIVOT (4 karty) ---
     { id: "ch_ball_1", category: "positive", title: "Dvorský bál v Růžovém sále", icon: "👗", effect: "ball", value: 1.0, text: "Královna uspořádala tajný dvorský bál! Kdo má společenské šaty nebo Tanec ≥ 2, získá +1 💖! Bez šatů a tance zaplatí 400 zl. komorníkovi za nevhodný oděv." },
     { id: "ch_ball_2", category: "positive", title: "Zámecká slavnost světel", icon: "✨", effect: "ball", value: 1.5, text: "Oslňující slavnost pod hvězdnou oblohou. Rytíři odění v róbě či zdatní tanečníci (Tanec ≥ 2) získávají +1.5 💖 za obdiv dvora (jinak pokuta 400 zl.)." },

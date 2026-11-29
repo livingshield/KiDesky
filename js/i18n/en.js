@@ -686,7 +686,9 @@ window.PRS_I18N["en"] = {
       "camera_title": "Focus Knight / Full Map",
       "context_roll": "🎲 {tile} • Pick pace & roll",
       "context_free_tile": "🏰 {tile} • Available for {price}g",
-      "context_auto_end": "Turn ends automatically"
+      "context_auto_end": "Turn ends automatically",
+      "attack_quest": "⚔️ ATTACK ({pct}%) • {name}",
+      "retreat_quest": "🛡️ Tactical Retreat ({cost}g)"
     },
     "dice_roll_prefix": "🎲 Dice roll: <strong>{roll}</strong>",
     "buying_tile_proc": "⏳ Purchasing tile...",
@@ -2316,6 +2318,90 @@ window.PRS_I18N["en"] = {
           "desc": "Give 400 gold to castle paupers instead. The people cheer and the Princess notices (+1.0 💖)!"
         }
       ]
+    },
+    "ch_58": {
+          "title": "Dragon Egg in the Gorge",
+          "text": "Beneath a rocky overhang you find a rare wyrmling egg. Escort it to court or sell it to collectors?",
+          "options": [
+                {
+                      "title": "Deliver egg to the Princess (900g escort)",
+                      "desc": "Hire armed guards for 900g and present a royal gift (+1.5 💖)!"
+                },
+                {
+                      "title": "Sell the egg to alchemists (+1,100g)",
+                      "desc": "Pocket a fast +1,100g for arms and armor."
+                }
+          ]
+    },
+    "ch_59": {
+          "title": "Bandit Ambush at the Crossroads",
+          "text": "A gang of outlaws blocks the narrow pass demanding toll.",
+          "options": [
+                {
+                      "title": "Scatter the bandits & seize loot (+1,400g)",
+                      "desc": "Claim +1,400g in plunder, though minor cuts cost renown (-0.5 💖)."
+                },
+                {
+                      "title": "Pay passage for the merchants (500g)",
+                      "desc": "Protect the caravan for 500g and earn +0.5 💖."
+                }
+          ]
+    },
+    "ch_60": {
+          "title": "Secret Midnight Joust",
+          "text": "Knights gather under torchlight for an underground tourney.",
+          "options": [
+                {
+                      "title": "Enter the lists (800g)",
+                      "desc": "Pay the 800g entry fee and dazzle the crowd with courage (+1.5 💖)!"
+                },
+                {
+                      "title": "Wager from the stands (+700g)",
+                      "desc": "Back the champion cleanly for +700g profit."
+                }
+          ]
+    },
+    "ch_61": {
+          "title": "Lost Royal Banner",
+          "text": "By the river ford lies a muddied standard of the Royal Guard.",
+          "options": [
+                {
+                      "title": "Return the banner in person",
+                      "desc": "The Captain reports your loyalty straight to the Princess (+1.0 💖)."
+                },
+                {
+                      "title": "Claim the treasurer's finder fee (+1,200g)",
+                      "desc": "Collect a hefty +1,200g reward from the vault."
+                }
+          ]
+    },
+    "ch_62": {
+          "title": "Wandering Fencer's Wager",
+          "text": "A famed duelist challenges you to an exhibition match.",
+          "options": [
+                {
+                      "title": "Wager 600g on an exhibition bout",
+                      "desc": "A thrilling display of swordsmanship wins courtly acclaim (+1.0 💖)!"
+                },
+                {
+                      "title": "Coach squires in fencing (+600g)",
+                      "desc": "Earn +600g sharing combat tips."
+                }
+          ]
+    },
+    "ch_63": {
+          "title": "Burning Riverside Mill",
+          "text": "Smoke pours from the village mill as the miller shouts for aid!",
+          "options": [
+                {
+                      "title": "Organize bucket brigade (400g)",
+                      "desc": "Spend 400g rallying help – the whole valley praises your heart (+1.5 💖)!"
+                },
+                {
+                      "title": "Haul spare grain carts to safety (+900g)",
+                      "desc": "The miller rewards you handsomely (+900g)."
+                }
+          ]
     },
     "ch_ball_1": {
       "title": "Grand Ball in the Rose Hall",

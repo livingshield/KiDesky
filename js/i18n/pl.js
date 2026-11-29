@@ -683,7 +683,9 @@ window.PRS_I18N.pl = {
       "camera_title": "Przybliż rycerza / Cała mapa",
       "context_roll": "🎲 {tile} • Wybierz tempo i rzuć",
       "context_free_tile": "🏰 {tile} • Wolne za {price} zł.",
-      "context_auto_end": "Tura zakończy się automatycznie"
+      "context_auto_end": "Tura zakończy się automatycznie",
+      "attack_quest": "⚔️ ATAKUJ ({pct}%) • {name}",
+      "retreat_quest": "🛡️ Taktyczny odwrót ({cost} zł.)"
     },
     "dice_roll_prefix": "🎲 Rzut kością: <strong>{roll}</strong>",
     "buying_tile_proc": "⏳ Kupowanie pola...",
@@ -2313,6 +2315,90 @@ window.PRS_I18N.pl = {
           "desc": "Zamiast eliksiru rozdajesz 400 zł. ubogim. Lud cię błogosławi, a księżniczka przesyła serdeczny list (+1,0 💖)!"
         }
       ]
+    },
+    "ch_58": {
+          "title": "Smocze jajo w wąwozie",
+          "text": "Pod nawisem skalnym znajdujesz rzadkie jajo smoka. Oddać je dworowi czy sprzedać?",
+          "options": [
+                {
+                      "title": "Dostarczyć jajo księżniczce (900 zł. eskorta)",
+                      "desc": "Wynajmujesz eskortę za 900 zł. i wręczasz dar (+1,5 💖)!"
+                },
+                {
+                      "title": "Sprzedać jajo alchemikom (+1 100 zł.)",
+                      "desc": "Szybki zarobek +1 100 zł. na ekwipunek."
+                }
+          ]
+    },
+    "ch_59": {
+          "title": "Zasadzka zbójców na rozdrożu",
+          "text": "Banda rozbójników blokuje przełęcz i żąda okupu.",
+          "options": [
+                {
+                      "title": "Rozgonić zbójców i zabrać łup (+1 400 zł.)",
+                      "desc": "Zdobywasz +1 400 zł., lecz drobne rany osłabiają sławę (-0,5 💖)."
+                },
+                {
+                      "title": "Opłacić przejazd kupców (500 zł.)",
+                      "desc": "Chronisz karawanę za 500 zł. i zyskujesz +0,5 💖."
+                }
+          ]
+    },
+    "ch_60": {
+          "title": "Tajny nocny turniej",
+          "text": "Rycerze zebrali się przy pochodniach na potajemnych szrankach.",
+          "options": [
+                {
+                      "title": "Stanąć w szranki (800 zł.)",
+                      "desc": "Płacisz 800 zł. wpisowego i zachwycasz odwagą (+1,5 💖)!"
+                },
+                {
+                      "title": "Obstawić faworyta z trybun (+700 zł.)",
+                      "desc": "Bez ryzyka zgarniasz wygraną +700 zł."
+                }
+          ]
+    },
+    "ch_61": {
+          "title": "Zagubiony królewski sztandar",
+          "text": "Przy brodzie rzecznym leży zabłocony sztandar gwardii.",
+          "options": [
+                {
+                      "title": "Osobiście zwrócić sztandar na zamek",
+                      "desc": "Dowódca zgłasza twą wierność księżniczce (+1,0 💖)."
+                },
+                {
+                      "title": "Odebrać znaleźne od skarbnika (+1 200 zł.)",
+                      "desc": "Pobierasz hojną nagrodę +1 200 zł."
+                }
+          ]
+    },
+    "ch_62": {
+          "title": "Zakład z wędrownym fechtmistrzem",
+          "text": "Sławny szermierz zaprasza cię do honorowego pojedynku pokazowego.",
+          "options": [
+                {
+                      "title": "Postawić 600 zł. na pokazowy bój",
+                      "desc": "Piękny pokaz fechtunku zachwyca dwór (+1,0 💖)!"
+                },
+                {
+                      "title": "Szkolić giermków (+600 zł.)",
+                      "desc": "Zarabiasz +600 zł. za lekcje fechtunku."
+                }
+          ]
+    },
+    "ch_63": {
+          "title": "Płonący młyn nad rzeką",
+          "text": "Z wiejskiego młyna bucha dym, a młynarz wzywa pomocy!",
+          "options": [
+                {
+                      "title": "Pomóc ugasić młyn (400 zł. na sprzęt)",
+                      "desc": "Za 400 zł. ratujesz młyn – cała okolica sławi twe serce (+1,5 💖)!"
+                },
+                {
+                      "title": "Wywieźć ocalałe wozy w bezpieczne miejsce (+900 zł.)",
+                      "desc": "Wdzięczny młynarz płaci +900 zł."
+                }
+          ]
     },
     "ch_ball_1": {
       "title": "Dworski bal w Sali Różanej",

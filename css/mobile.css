@@ -2125,3 +2125,36 @@ body[data-device="mobile"].on-board-tab .topbar .nav-tab-btn {
     text-overflow: ellipsis;
     text-align: center;
 }
+
+/* Vlna 2: lehké vizuální mikroefekty (Juice) */
+@keyframes prsJuiceFloat {
+    0%   { opacity: 0; transform: translate(-50%, 8px) scale(0.9); }
+    18%  { opacity: 1; transform: translate(-50%, 0px) scale(1.04); }
+    80%  { opacity: 1; transform: translate(-50%, -26px) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -42px) scale(0.95); }
+}
+@keyframes prsStatPulse {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.16); filter: brightness(1.3); }
+    100% { transform: scale(1); }
+}
+.prs-stat-pulse { animation: prsStatPulse 0.45s ease-out; display: inline-block; }
+.prs-juice-pop {
+    position: absolute;
+    left: 50%;
+    top: 18%;
+    transform: translate(-50%, 0);
+    z-index: 65;
+    pointer-events: none;
+    font-weight: 800;
+    font-size: 0.88rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.55);
+    animation: prsJuiceFloat 1.05s ease-out forwards;
+    white-space: nowrap;
+}
+.prs-juice-win   { background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: 1px solid #6ee7b7; }
+.prs-juice-loss  { background: linear-gradient(135deg, #b91c1c, #dc2626); color: #fff; border: 1px solid #fca5a5; }
+.prs-juice-heart { background: linear-gradient(135deg, #be185d, #ec4899); color: #fff; border: 1px solid #fbcfe8; }
+.prs-juice-gold  { background: linear-gradient(135deg, #b45309, #f59e0b); color: #fff; border: 1px solid #fde68a; }

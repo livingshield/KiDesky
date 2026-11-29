@@ -842,6 +842,7 @@
             if (window.PRS_Audio) window.PRS_Audio.playCoin();
 
             this.showPawnToast(this.state.currentPlayerIndex, "Koupeno pole!", "🏰", "#4ade80");
+            if (typeof this.triggerHudJuice === "function") this.triggerHudJuice("gold", "🏰 +Panství");
 
         }
 
@@ -896,6 +897,7 @@
             if (window.PRS_Audio) window.PRS_Audio.playFanfare();
 
             this.showPawnToast(this.state.currentPlayerIndex, "Povýšeno panství!", "👑", "#38bdf8");
+            if (typeof this.triggerHudJuice === "function") this.triggerHudJuice("heart", "👑 +Povýšení");
 
         }
 

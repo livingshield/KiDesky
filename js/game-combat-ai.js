@@ -631,6 +631,19 @@
 
     // Vyhodnocení Úkolu / Souboje s monstrem či drakem (U1, U2, U3),
 
+    estimateQuestWinRate: function (state, player, questCard) {
+        if (!state || !player || !questCard) return { basePower: 0, neededRoll: 6, winRate: 0 };
+        var stats = this.getEffectiveStats(state, player);
+        var animalBonus = 0;
+        if (questCard.questTier === "U1" && (stats.dogs > 0 || stats.falcons > 0)) animalBonus = 1;
+        else if (questCard.questTier === "U3" && (stats.dogs > 0 || stats.falcons > 0)) animalBonus = (stats.dogs > 0 && stats.falcons > 0) ? 2 : 1;
+        var horseBonus = (questCard.questTier !== "U1" && stats.horses > 0) ? (1 + Math.floor(stats.riding / 2)) : 0;
+        var basePower = stats.combat + animalBonus + horseBonus;
+        var neededRoll = Math.max(1, questCard.difficulty - basePower);
+        var winRate = (neededRoll > 6) ? 0 : Math.round(((7 - neededRoll) / 6) * 100);
+        return { basePower: basePower, neededRoll: neededRoll, winRate: winRate };
+    },
+
     resolveQuest: function (state, forcedRoll, tactics) {
 
         var pa = state.pendingAction;
