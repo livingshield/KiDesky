@@ -678,7 +678,12 @@ window.PRS_I18N.pl = {
       "estates_title": "Posiadane włości",
       "chronicle_title": "Kronika wydarzeń",
       "chat_title": "Czat między rycerzami",
-      "sheet_default_title": "🎒 Królewski plecak & Ekwipunek"
+      "sheet_default_title": "🎒 Królewski plecak & Ekwipunek",
+      "camera": "Mapa",
+      "camera_title": "Przybliż rycerza / Cała mapa",
+      "context_roll": "🎲 {tile} • Wybierz tempo i rzuć",
+      "context_free_tile": "🏰 {tile} • Wolne za {price} zł.",
+      "context_auto_end": "Tura zakończy się automatycznie"
     },
     "dice_roll_prefix": "🎲 Rzut kością: <strong>{roll}</strong>",
     "buying_tile_proc": "⏳ Kupowanie pola...",
@@ -3832,6 +3837,8 @@ window.PRS_I18N.pl = {
     "mode_tablet": "Tryb: Tablet",
     "fast_anim": "Szybkie animacje rzutów i pionków:",
     "auto_bots": "Automatyczna tura botów (AI):",
+    "instant_bots": "Natychmiastowe tury botów (bez czekania):",
+    "auto_end_turn": "Automatycznie zakończ pustą turę:",
     "graphics_quality": {
       "label": "Jakość grafiki mapy:",
       "low": "Niska",

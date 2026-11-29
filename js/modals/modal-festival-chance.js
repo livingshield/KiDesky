@@ -594,6 +594,9 @@
         var modal = document.getElementById("chance-card-modal");
         if (modal) modal.style.display = "none";
         this.updateBodyModalClass();
+        if (typeof this.scheduleAutoEndTurnIfEmpty === "function") {
+            this.scheduleAutoEndTurnIfEmpty();
+        }
     },
 
     

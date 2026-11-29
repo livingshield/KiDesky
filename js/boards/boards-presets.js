@@ -502,33 +502,34 @@
         var outerDefs = [
             { code: "START", type: "START", name: "START (+3 000 zl.)", icon: "🏰" },
             { code: "K1", type: "ANIMAL", subtype: "horse", setId: 1, name: "Kůň 1 (Grošák)", icon: "🐎" },
+            { code: "U1_1", type: "QUEST", subtype: "U1", name: "Lov zvěře (U1)", icon: "🐗" },
             { code: "S1", type: "ANIMAL", subtype: "falcon", setId: 1, name: "Sokol 1 (Poštolka)", icon: "🦅" },
+            { code: "V1", type: "VILLAGE", estateId: "V1", name: "Vesnice 1 (Králova Lhota)", icon: "🏘️", hasRoof: true },
             { code: "P1", type: "ANIMAL", subtype: "dog", setId: 1, name: "Pes 1 (Ohař)", icon: "🐕" },
             { code: "STAJE1", type: "BUILDING", subtype: "stables", name: "Stáje 1", icon: "🏠" },
-            { code: "V1", type: "VILLAGE", estateId: "V1", name: "Vesnice 1 (Králova Lhota)", icon: "🏘️", hasRoof: true },
-            { code: "OBCHOD1", type: "MERCHANT", name: "Obchodník", icon: "⚖️" },
             { code: "N1", type: "CHANCE", name: "Náhoda", icon: "❓" },
-            { code: "VD1", type: "TAX", name: "Výběrčí daní", icon: "👑" },
+            { code: "OBCHOD1", type: "MERCHANT", name: "Obchodník", icon: "⚖️" },
+            { code: "U2_1", type: "QUEST", subtype: "U2", name: "Souboj s monstrem (U2)", icon: "👹" },
             { code: "K2", type: "ANIMAL", subtype: "horse", setId: 2, name: "Kůň 2 (Hnědák)", icon: "🐎" },
+            { code: "VD1", type: "TAX", name: "Výběrčí daní", icon: "👑" },
             { code: "S2", type: "ANIMAL", subtype: "falcon", setId: 2, name: "Sokol 2 (Krahujec)", icon: "🦅" },
+            { code: "MJ1", type: "MASTER", skill: "jizda", name: "Mistr Jízdy", icon: "🏇" },
             { code: "P2", type: "ANIMAL", subtype: "dog", setId: 2, name: "Pes 2 (Bígl)", icon: "🐕" },
-            { code: "PSOV1", type: "BUILDING", subtype: "doghandler", name: "Psovod 1", icon: "🦴" },
-            { code: "V2", type: "VILLAGE", estateId: "V2", name: "Vesnice 2 (Lhotka)", icon: "🏘️", hasRoof: true },
+            { code: "M1", type: "TOWN", estateId: "M1", name: "Město 1 (Královo Pole)", icon: "🏙️" },
             { code: "HOSP", type: "HOSPITAL", name: "Královský lazaret", icon: "🏥" },
             { code: "KE1", type: "JESTER", jesterId: 1, name: "Kejklíř 1", icon: "🃏" },
-            { code: "M1", type: "TOWN", estateId: "M1", name: "Město 1 (Královo Pole)", icon: "🏙️" },
-            { code: "K3", type: "ANIMAL", subtype: "horse", setId: 3, name: "Kůň 3 (Vraník)", icon: "🐎" },
-            { code: "S3", type: "ANIMAL", subtype: "falcon", setId: 3, name: "Sokol 3 (Ostříž)", icon: "🦅" },
-            { code: "P3", type: "ANIMAL", subtype: "dog", setId: 3, name: "Pes 3 (Chrt)", icon: "🐕" },
-            { code: "SOK1", type: "BUILDING", subtype: "falconer", name: "Sokolník 1", icon: "🦅" },
-            { code: "V3", type: "VILLAGE", estateId: "V3", name: "Vesnice 3 (Březová)", icon: "🏘️", hasRoof: true },
             { code: "N2", type: "CHANCE", name: "Náhoda", icon: "❓" },
+            { code: "K3", type: "ANIMAL", subtype: "horse", setId: 3, name: "Kůň 3 (Vraník)", icon: "🐎" },
+            { code: "U1_2", type: "QUEST", subtype: "U1", name: "Lov zvěře (U1)", icon: "🐗" },
+            { code: "S3", type: "ANIMAL", subtype: "falcon", setId: 3, name: "Sokol 3 (Ostříž)", icon: "🦅" },
+            { code: "V2", type: "VILLAGE", estateId: "V2", name: "Vesnice 2 (Lhotka)", icon: "🏘️", hasRoof: true },
             { code: "KOV1", type: "BUILDING", subtype: "forge", name: "Kovárna 1", icon: "⚒️" },
+            { code: "P3", type: "ANIMAL", subtype: "dog", setId: 3, name: "Pes 3 (Chrt) – Odbočka", icon: "🐕", isJunction: true },
+            { code: "SOK1", type: "BUILDING", subtype: "falconer", name: "Sokolník 1", icon: "🦅" },
             { code: "SATL", type: "PRISON", name: "Královská šatlava", icon: "⛓️" },
-            { code: "K4", type: "ANIMAL", subtype: "horse", setId: 4, name: "Kůň 4 (Ryzák) – Odbočka", icon: "🐎", isJunction: true },
-            { code: "S4", type: "ANIMAL", subtype: "falcon", setId: 4, name: "Sokol 4 (Raroh)", icon: "🦅" },
-            { code: "P4", type: "ANIMAL", subtype: "dog", setId: 4, name: "Pes 4 (Barvář)", icon: "🐕" },
-            { code: "V4", type: "VILLAGE", estateId: "V4", name: "Vesnice 4 (Dubina)", icon: "🏘️", hasRoof: true },
+            { code: "MB1", type: "MASTER", skill: "boj", name: "Mistr Boje", icon: "⚔️" },
+            { code: "U2_2", type: "QUEST", subtype: "U2", name: "Souboj s monstrem (U2)", icon: "👹" },
+            { code: "V3", type: "VILLAGE", estateId: "V3", name: "Vesnice 3 (Březová)", icon: "🏘️", hasRoof: true },
             { code: "M2", type: "TOWN", estateId: "M2", name: "Město 2 (Stříbratec)", icon: "🏙️" },
             { code: "KRCMA", type: "TAVERN", name: "Krčma U Zlatého korbelu", icon: "🍺" },
             { code: "H1", type: "CASTLE", estateId: "H1", name: "Hrad 1 (Královský hrad)", icon: "🏰" },
@@ -541,7 +542,7 @@
         for (var i = 0; i < outerCount; i++) {
             var src = outerDefs[i];
             var angle = (i / outerCount) * Math.PI * 2 - Math.PI / 2;
-            var rx = 560, ry = 330;
+            var rx = 565, ry = 335;
             compactNodes.push({
                 id: i,
                 code: src.code,
@@ -583,18 +584,18 @@
                 icon: bn.icon,
                 x: bn.x,
                 y: bn.y,
-                next: [b < bridge.length - 1 ? id + 1 : 9],
+                next: [b < bridge.length - 1 ? id + 1 : 8],
                 branchLow: null,
                 branchHigh: null
             });
         }
-        compactNodes[25].isJunction = true;
-        compactNodes[25].branchLow = 26;
-        compactNodes[25].branchHigh = bStart;
+        compactNodes[24].isJunction = true;
+        compactNodes[24].branchLow = 25;
+        compactNodes[24].branchHigh = bStart;
 
         // Východ z Turnaje na hod kostkou 1, 2, 3 zpět na hlavní okruh
         compactNodes[bStart].isJunction = true;
-        compactNodes[bStart].branchLow = 26;
+        compactNodes[bStart].branchLow = 25;
         compactNodes[bStart].branchHigh = bStart + 1;
 
         return {

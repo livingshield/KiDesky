@@ -303,9 +303,10 @@
                 }
 
                 if (onFinish) onFinish();
-
+                if (player.type === "Human" && typeof self.scheduleAutoEndTurnIfEmpty === "function") {
+                    self.scheduleAutoEndTurnIfEmpty();
+                }
             });
-
         }, preMoveDelay);
 
     },
@@ -324,9 +325,8 @@
 
     
     handleRollDice: function (overrideMode) {
-
         var self = this;
-
+        if (self._autoEndTimer) { clearTimeout(self._autoEndTimer); self._autoEndTimer = null; }
         if (!self.state) return;
 
         if (self.isMoveAnimating) return;
@@ -856,15 +856,14 @@
         if (p && p.finally) {
 
             p.finally(function () {
-
                 self.isActionProcessing = false;
-
+                if (typeof self.scheduleAutoEndTurnIfEmpty === "function") self.scheduleAutoEndTurnIfEmpty();
             });
-
         } else {
-
-            setTimeout(function () { self.isActionProcessing = false; }, 350);
-
+            setTimeout(function () {
+                self.isActionProcessing = false;
+                if (typeof self.scheduleAutoEndTurnIfEmpty === "function") self.scheduleAutoEndTurnIfEmpty();
+            }, 350);
         }
 
     },
@@ -911,15 +910,14 @@
         if (p && p.finally) {
 
             p.finally(function () {
-
                 self.isActionProcessing = false;
-
+                if (typeof self.scheduleAutoEndTurnIfEmpty === "function") self.scheduleAutoEndTurnIfEmpty();
             });
-
         } else {
-
-            setTimeout(function () { self.isActionProcessing = false; }, 350);
-
+            setTimeout(function () {
+                self.isActionProcessing = false;
+                if (typeof self.scheduleAutoEndTurnIfEmpty === "function") self.scheduleAutoEndTurnIfEmpty();
+            }, 350);
         }
 
     },
@@ -1066,7 +1064,7 @@
 
     
     handleEndTurn: function () {
-
+        if (this._autoEndTimer) { clearTimeout(this._autoEndTimer); this._autoEndTimer = null; }
         if (this.isActionProcessing || this.isSavingSession) return;
 
         this.isActionProcessing = true;
@@ -1250,39 +1248,109 @@
     },
 
     
-    scheduleBotTurnIfNeeded: function () {
+    hasActionablePendingChoices: function (state, player) {
+        var pa = (state && state.pendingAction) ? state.pendingAction : null;
+        if (!pa || !player) return false;
+        if (pa.canResolveQuest || pa.canResolveFestival || pa.canStoreScroll || pa.scrollCard || pa.canChooseDilemma) return true;
+        if (pa.debt || pa.isImprisoned || pa.canPayPrisonBail || pa.canAttemptPrisonEscape) return true;
+        if (pa.canShopLivestock || pa.canShopMerchant || pa.canTrainMaster) return true;
+        if (pa.canBuyNode && (player.gold || 0) >= (pa.buyPrice || 0)) return true;
+        var upgCost = (typeof pa.upgradeCost === "number" && !isNaN(pa.upgradeCost)) ? pa.upgradeCost : 1500;
+        if (pa.canUpgradeVillage && (player.gold || 0) >= upgCost) return true;
+        if (pa.chanceCard && this.flippedChanceCardId !== pa.chanceCard.id) return true;
+        return false;
+    },
 
-        var self = this;
-
-        if (this.autoBotTimer) {
-
-            clearTimeout(this.autoBotTimer);
-
-            this.autoBotTimer = null;
-
+    scheduleAutoEndTurnIfEmpty: function () {
+        if (this._autoEndTimer) { clearTimeout(this._autoEndTimer); this._autoEndTimer = null; }
+        if (!this.autoEndEmptyTurn || !this.state || this.state.phase !== "ACTION") return;
+        if (this.isMoveAnimating || this.isActionProcessing || this.isSavingSession || this.activeMobileSheet) return;
+        var p = (this.state.players && this.state.players[this.state.currentPlayerIndex]) ? this.state.players[this.state.currentPlayerIndex] : null;
+        if (!p || p.type !== "Human") return;
+        if (this.state.roomCode && this.myOnlinePlayerIndex >= 0 && this.state.currentPlayerIndex !== this.myOnlinePlayerIndex) return;
+        if (this.hasActionablePendingChoices(this.state, p)) return;
+        if (typeof document !== "undefined") {
+            var modalIds = ["chance-card-modal", "combat-modal", "armory-modal", "livestock-modal", "festival-modal", "knight-duel-modal"];
+            for (var mi = 0; mi < modalIds.length; mi++) {
+                var mEl = document.getElementById(modalIds[mi]);
+                if (mEl && mEl.style && mEl.style.display && mEl.style.display !== "none") return;
+            }
         }
+        var self = this;
+        this._autoEndTimer = setTimeout(function () {
+            self._autoEndTimer = null;
+            if (!self.autoEndEmptyTurn || !self.state || self.state.phase !== "ACTION") return;
+            if (self.isMoveAnimating || self.isActionProcessing || self.isSavingSession || self.activeMobileSheet) return;
+            var curP = (self.state.players && self.state.players[self.state.currentPlayerIndex]) ? self.state.players[self.state.currentPlayerIndex] : null;
+            if (!curP || curP.type !== "Human") return;
+            if (self.hasActionablePendingChoices(self.state, curP)) return;
+            self.handleEndTurn();
+        }, 650);
+    },
 
+    runInstantBotTurnsLoop: function () {
+        if (!this.state || this.state.phase === "GAME_OVER") return;
+        if (!this.autoBotEnabled || this.state.roomCode) return;
+        var safety = 12;
+        while (safety-- > 0 && this.state.phase !== "GAME_OVER") {
+            var cur = this.state.players[this.state.currentPlayerIndex];
+            if (!cur || cur.type === "Human" || cur.claimedBy) break;
+            window.PRS_GameEngine.executeBotTurn(this.state);
+            if (this.state.lastDuelResult) {
+                var dRes = this.state.lastDuelResult;
+                var pAtt = this.state.players[dRes.attackerIndex];
+                var pDef = this.state.players[dRes.defenderIndex];
+                var involvesHuman = (pAtt && pAtt.type === "Human") || (pDef && pDef.type === "Human");
+                this.state.lastDuelResult = null;
+                if (involvesHuman && typeof this.showDuelResultModal === "function") {
+                    this.syncFocusToActivePlayer(true);
+                    this.renderGameScreen();
+                    this.saveSessionAuto();
+                    this.showDuelResultModal(dRes, dRes.type);
+                    return;
+                }
+            }
+        }
+        this.syncFocusToActivePlayer(true);
+        this.renderGameScreen();
+        this.saveSessionAuto();
+        if (this.deviceProfile && this.deviceProfile.device === "mobile" && typeof this.centerOnActivePlayer === "function") {
+            this.centerOnActivePlayer(true, true);
+        }
+        if (typeof this.startTurnTimer === "function") this.startTurnTimer();
+        var nextCur = this.state.players[this.state.currentPlayerIndex];
+        if (this.state.phase !== "GAME_OVER" && nextCur && nextCur.type !== "Human" && !nextCur.claimedBy) {
+            this.scheduleBotTurnIfNeeded();
+        }
+    },
+
+    scheduleBotTurnIfNeeded: function () {
+        var self = this;
+        if (this.autoBotTimer) {
+            clearTimeout(this.autoBotTimer);
+            this.autoBotTimer = null;
+        }
         if (!this.autoBotEnabled || !this.state || this.state.phase === "GAME_OVER") return;
-
-        // V online místnosti tahá za boty pouze neuzamčený stůl (-1) nebo hostitel (hráč č. 0), aby dva prohlížeče netahaly za bota současně
-
         if (this.state.roomCode && this.myOnlinePlayerIndex > 0) return;
-
         var currentP = this.state.players[this.state.currentPlayerIndex];
-
         if (currentP && currentP.type !== "Human" && !currentP.claimedBy) {
-
+            if (this.instantBotTurns && !this.state.roomCode) {
+                this.autoBotTimer = setTimeout(function () {
+                    if (!self.state || self.state.phase === "GAME_OVER") return;
+                    var checkP = self.state.players[self.state.currentPlayerIndex];
+                    if (!checkP || checkP.type === "Human" || checkP.claimedBy) return;
+                    self.runInstantBotTurnsLoop();
+                }, 140);
+                return;
+            }
             var delay = this.state.roomCode ? 800 : (self.isMoveAnimating ? 220 : 130);
-
             this.autoBotTimer = setTimeout(function () {
                 if (!self.state) return;
                 var checkP = self.state.players[self.state.currentPlayerIndex];
                 if (!checkP || checkP.type === "Human" || checkP.claimedBy) return;
                 self.stepBotNow();
             }, delay);
-
         }
-
     }
     });
 })();

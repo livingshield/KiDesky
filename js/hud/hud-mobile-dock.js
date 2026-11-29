@@ -106,6 +106,29 @@
 
         // 3. Primární akční tlačítko pod palcem
 
+        var camBtn = document.getElementById("mobile-dock-cam-btn");
+        if (camBtn) {
+            var isZoomedCam = Boolean(this.viewport && this.viewport.scale > ((this.viewport.minScale || 1.0) + 0.15));
+            var iconSpan = camBtn.querySelector(".dock-btn-icon");
+            if (iconSpan) iconSpan.textContent = isZoomedCam ? "🗺️" : "🎯";
+        }
+        var ctxEl = document.getElementById("mobile-dock-context");
+        if (ctxEl && curNd) {
+            var ctxTxt = "";
+            var paCtx = this.state.pendingAction || {};
+            var tDock = window.PRS_I18n ? function (k, p2, d) { return window.PRS_I18n.t(k, p2, d); } : function (k, p2, d) { return d; };
+            if (this.state.phase === "ROLL") {
+                ctxTxt = tDock("hud.mobile_dock.context_roll", { tile: curNd.name || curNd.code }, "🎲 " + (curNd.name || curNd.code) + " • Vyber tempo a hoď");
+            } else if (paCtx.canBuyNode) {
+                ctxTxt = tDock("hud.mobile_dock.context_free_tile", { tile: curNd.name || curNd.code, price: paCtx.buyPrice || 0 }, "🏰 " + (curNd.name || curNd.code) + " • Volné za " + (paCtx.buyPrice || 0) + " zl.");
+            } else if (typeof this.hasActionablePendingChoices === "function" && !this.hasActionablePendingChoices(this.state, player)) {
+                ctxTxt = (curNd.icon || "📍") + " " + (curNd.name || curNd.code) + " • " + tDock("hud.mobile_dock.context_auto_end", null, "Tah se dokončí automaticky");
+            } else {
+                ctxTxt = (curNd.icon || "📍") + " " + (curNd.name || curNd.code);
+            }
+            ctxEl.textContent = ctxTxt;
+            ctxEl.style.display = ctxTxt ? "block" : "none";
+        }
         var mainBtnWrap = document.getElementById("mobile-dock-primary-btn-wrap");
 
         if (!mainBtnWrap) return;
@@ -484,6 +507,7 @@
     // --- OVLÁDÁNÍ VYSOUVACÍHO ŠUPLÍKU (BOTTOM SHEET) ---,
 
     toggleMobileSheet: function (sheetType) {
+        if (this._autoEndTimer) { clearTimeout(this._autoEndTimer); this._autoEndTimer = null; }
 
         if (this.activeMobileSheet === sheetType) {
 

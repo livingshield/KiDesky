@@ -681,7 +681,12 @@ window.PRS_I18N["cs"] = {
       "estates_title": "Držená panství",
       "chronicle_title": "Kronika událostí",
       "chat_title": "Chat mezi rytíři",
-      "sheet_default_title": "🎒 Královský batoh & Výbava"
+      "sheet_default_title": "🎒 Královský batoh & Výbava",
+      "camera": "Mapa",
+      "camera_title": "Přiblížit figurku / Celá mapa",
+      "context_roll": "🎲 {tile} • Vyber tempo a hoď",
+      "context_free_tile": "🏰 {tile} • Volné za {price} zl.",
+      "context_auto_end": "Tah se dokončí automaticky"
     },
     "dice_roll_prefix": "🎲 Hod kostkou: <strong>{roll}</strong>",
     "buying_tile_proc": "⏳ Kupuji pole...",
@@ -3835,6 +3840,8 @@ window.PRS_I18N["cs"] = {
     "mode_tablet": "Režim: Tablet",
     "fast_anim": "Rychlé animace hodů a figurek:",
     "auto_bots": "Automatický tah botů (AI):",
+    "instant_bots": "Okamžité tahy botů (bez čekání):",
+    "auto_end_turn": "Automaticky ukončit prázdný tah:",
     "graphics_quality": {
       "label": "Kvalita grafiky mapy:",
       "low": "Nízká",

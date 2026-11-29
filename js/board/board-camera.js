@@ -631,7 +631,7 @@
         if (preserveScale && this.viewport && this.viewport.scale > 0.5) {
             targetScale = this.viewport.scale;
         } else {
-            targetScale = isMobile ? Math.max(1.20, Math.min(1.85, this.viewport.scale)) : Math.max(1.45, this.viewport.scale);
+            targetScale = isMobile ? Math.max(1.60, Math.min(2.0, (this.viewport && this.viewport.scale > 1.05) ? this.viewport.scale : 1.65)) : Math.max(1.45, this.viewport.scale);
         }
 
         this.viewport.scale = targetScale;
@@ -656,6 +656,18 @@
 
         this.applyViewportTransform(smooth);
 
+    },
+
+    toggleMobileCameraOverview: function () {
+        var minS = (this.viewport && this.viewport.minScale) ? this.viewport.minScale : 1.0;
+        if (this.viewport && this.viewport.scale > (minS + 0.15)) {
+            this.resetZoomAndPan();
+        } else {
+            this.centerOnActivePlayer(false, true);
+        }
+        if (typeof this.updateMobileDock === "function") {
+            this.updateMobileDock();
+        }
     },
 
     

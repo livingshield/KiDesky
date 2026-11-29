@@ -50,7 +50,18 @@
         var myName = await this.ensurePlayerNameForGame();
         if (!myName) return;
 
-        this.lobbyPlayers = [
+        var isMobile = Boolean(this.deviceProfile && this.deviceProfile.device === "mobile");
+        var useFastActionDefaults = (preset === "fast") || (!preset && isMobile);
+
+        this.lobbyPlayers = useFastActionDefaults ? [
+
+            { name: myName, type: "Human", pawnId: this.selectedPawnId || "knight_valiant" },
+
+            { name: "Černý Baron (PC)", type: "Bot_Aggressive", pawnId: "bot_aggressive" },
+
+            { name: "Kněžna Eliška (PC)", type: "Bot_Noble", pawnId: "bot_noble" }
+
+        ] : [
 
             { name: myName, type: "Human", pawnId: this.selectedPawnId || "knight_valiant" },
 
@@ -72,7 +83,7 @@
 
         var scenSel = document.getElementById("lobby-game-scenario");
 
-        if (preset === "fast") {
+        if (useFastActionDefaults) {
 
             if (boardSel) boardSel.value = "compact_48";
 
@@ -854,6 +865,13 @@
             if (window.PRS_Audio) window.PRS_Audio.playNotice();
 
             this.switchTab("board");
+
+            if (this.deviceProfile && this.deviceProfile.device === "mobile") {
+                var selfCamStart = this;
+                setTimeout(function () {
+                    if (selfCamStart.centerOnActivePlayer) selfCamStart.centerOnActivePlayer(false, true);
+                }, 120);
+            }
 
             this.scheduleBotTurnIfNeeded();
 

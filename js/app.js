@@ -90,6 +90,12 @@ window.PRS_App = {
 
     fastAnim: false,
 
+    instantBotTurns: false,
+
+    autoEndEmptyTurn: true,
+
+    _autoEndTimer: null,
+
     currentTheme: "light",
 
     currentThemeVariant: "light",
@@ -225,6 +231,20 @@ window.PRS_App = {
 
         try { this.detectDeviceProfile(); } catch (e) { console.warn("detectDeviceProfile err:", e); }
 
+        var isMobInit = Boolean(this.deviceProfile && this.deviceProfile.device === "mobile");
+        try {
+            var lsInstant = localStorage.getItem("prs_instant_bots");
+            this.instantBotTurns = (lsInstant === "1") ? true : ((lsInstant === "0") ? false : isMobInit);
+            var lsAutoEnd = localStorage.getItem("prs_auto_end_turn");
+            this.autoEndEmptyTurn = (lsAutoEnd !== "0");
+        } catch (ePref) {
+            this.instantBotTurns = isMobInit;
+            this.autoEndEmptyTurn = true;
+        }
+        if (isMobInit && Array.isArray(this.lobbyPlayers) && this.lobbyPlayers.length > 3) {
+            this.lobbyPlayers = [this.lobbyPlayers[0], this.lobbyPlayers[1], this.lobbyPlayers[3] || this.lobbyPlayers[2]];
+        }
+
         try { this.renderLobbyPlayers(); } catch (e) { console.warn("renderLobbyPlayers err:", e); }
 
         try { this.initMapPanAndZoom(); } catch (e) { console.warn("initMapPanAndZoom err:", e); }
@@ -313,6 +333,12 @@ window.PRS_App = {
 
         this.switchTab(initialTab);
         this.refreshBoardTemplateSelects();
+        if (!restoredOk && this.deviceProfile && this.deviceProfile.device === "mobile") {
+            var mobBoardSel = document.getElementById("lobby-board-select");
+            if (mobBoardSel) mobBoardSel.value = "compact_48";
+            var mobScenSel = document.getElementById("lobby-game-scenario");
+            if (mobScenSel) mobScenSel.value = "sprint";
+        }
 
         if (initialTab === "board" && restoredOk && this.state) {
             this.renderGameScreen();
@@ -1706,11 +1732,19 @@ window.PRS_App = {
 
         var fastChk = document.getElementById("settings-fast-anim-chk");
 
-        if (fastChk) fastChk.checked = Boolean(this.fastAnimations);
+        if (fastChk) fastChk.checked = Boolean(this.fastAnim);
 
         var botsChk = document.getElementById("settings-autobots-chk");
 
-        if (botsChk) botsChk.checked = Boolean(this.autoBotsEnabled);
+        if (botsChk) botsChk.checked = Boolean(this.autoBotEnabled);
+
+        var instantChk = document.getElementById("settings-instant-bots-chk");
+
+        if (instantChk) instantChk.checked = Boolean(this.instantBotTurns);
+
+        var autoEndChk = document.getElementById("settings-auto-end-chk");
+
+        if (autoEndChk) autoEndChk.checked = Boolean(this.autoEndEmptyTurn);
 
         modal.style.display = "flex";
 
@@ -1851,6 +1885,27 @@ window.PRS_App = {
     toggleFastAnim: function (checked) {
 
         this.fastAnim = checked;
+
+    },
+
+    toggleInstantBots: function (checked) {
+
+        this.instantBotTurns = Boolean(checked);
+        try { localStorage.setItem("prs_instant_bots", this.instantBotTurns ? "1" : "0"); } catch (e) { }
+        if (this.instantBotTurns && this.scheduleBotTurnIfNeeded) {
+            this.scheduleBotTurnIfNeeded();
+        }
+
+    },
+
+    toggleAutoEndTurn: function (checked) {
+
+        this.autoEndEmptyTurn = Boolean(checked);
+        try { localStorage.setItem("prs_auto_end_turn", this.autoEndEmptyTurn ? "1" : "0"); } catch (e) { }
+        if (!this.autoEndEmptyTurn && this._autoEndTimer) {
+            clearTimeout(this._autoEndTimer);
+            this._autoEndTimer = null;
+        }
 
     },
 

@@ -678,7 +678,12 @@ window.PRS_I18N.sk = {
       "estates_title": "Držané panstvá",
       "chronicle_title": "Kronika udalostí",
       "chat_title": "Chat medzi rytiermi",
-      "sheet_default_title": "🎒 Kráľovský batoh & Výbava"
+      "sheet_default_title": "🎒 Kráľovský batoh & Výbava",
+      "camera": "Mapa",
+      "camera_title": "Priblížiť figúrku / Celá mapa",
+      "context_roll": "🎲 {tile} • Vyber tempo a hoď",
+      "context_free_tile": "🏰 {tile} • Voľné za {price} zl.",
+      "context_auto_end": "Ťah sa dokončí automaticky"
     },
     "dice_roll_prefix": "🎲 Hod kockou: <strong>{roll}</strong>",
     "buying_tile_proc": "⏳ Kupujem pole...",
@@ -3832,6 +3837,8 @@ window.PRS_I18N.sk = {
     "mode_tablet": "Režim: Tablet",
     "fast_anim": "Rýchle animácie hodov a figúrok:",
     "auto_bots": "Automatický ťah botov (AI):",
+    "instant_bots": "Okamžité ťahy botov (bez čakania):",
+    "auto_end_turn": "Automaticky ukončiť prázdny ťah:",
     "graphics_quality": {
       "label": "Kvalita grafiky mapy:",
       "low": "Nízka",

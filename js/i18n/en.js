@@ -681,7 +681,12 @@ window.PRS_I18N["en"] = {
       "estates_title": "Owned Estates",
       "chronicle_title": "Chronicle of Events",
       "chat_title": "Knight's Table Chat",
-      "sheet_default_title": "🎒 Royal Pouch & Equipment"
+      "sheet_default_title": "🎒 Royal Pouch & Equipment",
+      "camera": "Map",
+      "camera_title": "Focus Knight / Full Map",
+      "context_roll": "🎲 {tile} • Pick pace & roll",
+      "context_free_tile": "🏰 {tile} • Available for {price}g",
+      "context_auto_end": "Turn ends automatically"
     },
     "dice_roll_prefix": "🎲 Dice roll: <strong>{roll}</strong>",
     "buying_tile_proc": "⏳ Purchasing tile...",
@@ -3835,6 +3840,8 @@ window.PRS_I18N["en"] = {
     "mode_tablet": "Mode: Tablet",
     "fast_anim": "Fast roll & pawn animations:",
     "auto_bots": "Automatic AI bot turns:",
+    "instant_bots": "Instant AI bot turns (no waiting):",
+    "auto_end_turn": "Auto-end empty turns:",
     "graphics_quality": {
       "label": "Map graphics quality:",
       "low": "Low",

@@ -68,13 +68,13 @@
     <meta name="apple-mobile-web-app-title" content="KiDesky">
     <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 
-    <link rel="stylesheet" href="css/main.css?v=202611282010">
+    <link rel="stylesheet" href="css/main.css?v=202611291530">
 
-    <link rel="stylesheet" href="css/board.css?v=202611282010">
+    <link rel="stylesheet" href="css/board.css?v=202611291530">
 
-    <link rel="stylesheet" href="css/modals.css?v=202611282010">
+    <link rel="stylesheet" href="css/modals.css?v=202611291530">
 
-    <link rel="stylesheet" href="css/mobile.css?v=202611282010">
+    <link rel="stylesheet" href="css/mobile.css?v=202611291530">
 
     <!-- Google Identity Services (Sign-In with Google) -->
     <script>
@@ -2427,6 +2427,8 @@
 
         </div>
 
+        <div id="mobile-dock-context" class="mobile-dock-context" style="display:none;"></div>
+
         <div class="mobile-dock-controls">
 
             <div id="mobile-dock-primary-btn-wrap" class="mobile-dock-btn-main-wrap">
@@ -2474,6 +2476,14 @@
                     <span class="dock-btn-icon">📜</span>
 
                     <span class="dock-btn-label" data-i18n="hud.mobile_dock.chronicle">Kronika</span>
+
+                </button>
+
+                <button id="mobile-dock-cam-btn" class="mobile-dock-icon-btn" onclick="PRS_App.toggleMobileCameraOverview()" title="Přiblížit figurku / Celá mapa" data-i18n-title="hud.mobile_dock.camera_title">
+
+                    <span class="dock-btn-icon">🗺️</span>
+
+                    <span class="dock-btn-label" data-i18n="hud.mobile_dock.camera">Mapa</span>
 
                 </button>
 
@@ -3116,50 +3126,50 @@
 
     <audio id="prs-bgm-audio" loop preload="none"></audio>
 
-    <script src="js/i18n/languages.js?v=202611282010" defer></script>
-    <script src="js/core/module-loader.js?v=202611282010" defer></script>
-    <script src="js/app-i18n.js?v=202611282010" defer></script>
-    <script src="js/game-data.js?v=202611282010" defer></script>
-    <script src="js/boards/boards-decor-catalog.js?v=202611282010" defer></script>
-    <script src="js/boards/boards-geometry.js?v=202611282010" defer></script>
-    <script src="js/boards/boards-generator.js?v=202611282010" defer></script>
-    <script src="js/boards/boards-builder.js?v=202611282010" defer></script>
-    <script src="js/boards/boards-presets.js?v=202611282010" defer></script>
-    <script src="js/engine/engine-state.js?v=202611282010" defer></script>
-    <script src="js/engine/engine-movement.js?v=202611282010" defer></script>
-    <script src="js/engine/engine-economy.js?v=202611282010" defer></script>
-    <script src="js/engine/engine-actions.js?v=202611282010" defer></script>
-    <script src="js/game-combat-ai.js?v=202611282010" defer></script>
-    <script src="js/app-audio.js?v=202611282010" defer></script>
-    <script src="js/app-dialog.js?v=202611282010" defer></script>
-    <script src="js/app-api.js?v=202611282010" defer></script>
-    <script src="js/app-modal-manager.js?v=202611282010" defer></script>
-    <script src="js/app.js?v=202611282010" defer></script>
-    <script src="js/app/app-music-ui.js?v=202611282010" defer></script>
-    <script src="js/app/app-landing.js?v=202611282010" defer></script>
-    <script src="js/app/app-profile-cosmetics.js?v=202611282010" defer></script>
-    <script src="js/app/app-lobby-session.js?v=202611282010" defer></script>
-    <script src="js/app/app-map-studio.js?v=202611282010" defer></script>
-    <script src="js/board/board-camera.js?v=202611282010" defer></script>
-    <script src="js/board/board-rivers.js?v=202611282010" defer></script>
-    <script src="js/board/board-terrain.js?v=202611282010" defer></script>
-    <script src="js/board/board-backdrop-cache.js?v=202611282010" defer></script>
-    <script src="js/board/board-static-svg.js?v=202611282010" defer></script>
-    <script src="js/board/board-tokens.js?v=202611282010" defer></script>
-    <script src="js/board/board-ambient.js?v=202611282010" defer></script>
-    <script src="js/hud/hud-mobile-dock.js?v=202611282010" defer></script>
-    <script src="js/hud/hud-inspector.js?v=202611282010" defer></script>
-    <script src="js/hud/hud-advisor.js?v=202611282010" defer></script>
-    <script src="js/hud/hud-action-panel.js?v=202611282010" defer></script>
-    <script src="js/hud/hud-turn-actions.js?v=202611282010" defer></script>
-    <script src="js/modals/modal-victory-diploma.js?v=202611282010" defer></script>
-    <script src="js/modals/modal-armory.js?v=202611282010" defer></script>
-    <script src="js/modals/modal-combat.js?v=202611282010" defer></script>
-    <script src="js/modals/modal-festival-chance.js?v=202611282010" defer></script>
-    <script src="js/modals/modal-cheatsheet.js?v=202611282010" defer></script>
-    <script src="js/app-online.js?v=202611282010" defer></script>
-    <script src="js/app-saves.js?v=202611282010" defer></script>
-    <script src="js/app-musicwidget.js?v=202611282010" defer></script>
+    <script src="js/i18n/languages.js?v=202611291530" defer></script>
+    <script src="js/core/module-loader.js?v=202611291530" defer></script>
+    <script src="js/app-i18n.js?v=202611291530" defer></script>
+    <script src="js/game-data.js?v=202611291530" defer></script>
+    <script src="js/boards/boards-decor-catalog.js?v=202611291530" defer></script>
+    <script src="js/boards/boards-geometry.js?v=202611291530" defer></script>
+    <script src="js/boards/boards-generator.js?v=202611291530" defer></script>
+    <script src="js/boards/boards-builder.js?v=202611291530" defer></script>
+    <script src="js/boards/boards-presets.js?v=202611291530" defer></script>
+    <script src="js/engine/engine-state.js?v=202611291530" defer></script>
+    <script src="js/engine/engine-movement.js?v=202611291530" defer></script>
+    <script src="js/engine/engine-economy.js?v=202611291530" defer></script>
+    <script src="js/engine/engine-actions.js?v=202611291530" defer></script>
+    <script src="js/game-combat-ai.js?v=202611291530" defer></script>
+    <script src="js/app-audio.js?v=202611291530" defer></script>
+    <script src="js/app-dialog.js?v=202611291530" defer></script>
+    <script src="js/app-api.js?v=202611291530" defer></script>
+    <script src="js/app-modal-manager.js?v=202611291530" defer></script>
+    <script src="js/app.js?v=202611291530" defer></script>
+    <script src="js/app/app-music-ui.js?v=202611291530" defer></script>
+    <script src="js/app/app-landing.js?v=202611291530" defer></script>
+    <script src="js/app/app-profile-cosmetics.js?v=202611291530" defer></script>
+    <script src="js/app/app-lobby-session.js?v=202611291530" defer></script>
+    <script src="js/app/app-map-studio.js?v=202611291530" defer></script>
+    <script src="js/board/board-camera.js?v=202611291530" defer></script>
+    <script src="js/board/board-rivers.js?v=202611291530" defer></script>
+    <script src="js/board/board-terrain.js?v=202611291530" defer></script>
+    <script src="js/board/board-backdrop-cache.js?v=202611291530" defer></script>
+    <script src="js/board/board-static-svg.js?v=202611291530" defer></script>
+    <script src="js/board/board-tokens.js?v=202611291530" defer></script>
+    <script src="js/board/board-ambient.js?v=202611291530" defer></script>
+    <script src="js/hud/hud-mobile-dock.js?v=202611291530" defer></script>
+    <script src="js/hud/hud-inspector.js?v=202611291530" defer></script>
+    <script src="js/hud/hud-advisor.js?v=202611291530" defer></script>
+    <script src="js/hud/hud-action-panel.js?v=202611291530" defer></script>
+    <script src="js/hud/hud-turn-actions.js?v=202611291530" defer></script>
+    <script src="js/modals/modal-victory-diploma.js?v=202611291530" defer></script>
+    <script src="js/modals/modal-armory.js?v=202611291530" defer></script>
+    <script src="js/modals/modal-combat.js?v=202611291530" defer></script>
+    <script src="js/modals/modal-festival-chance.js?v=202611291530" defer></script>
+    <script src="js/modals/modal-cheatsheet.js?v=202611291530" defer></script>
+    <script src="js/app-online.js?v=202611291530" defer></script>
+    <script src="js/app-saves.js?v=202611291530" defer></script>
+    <script src="js/app-musicwidget.js?v=202611291530" defer></script>
     <script>
         (function () {
             function bootApp() {
@@ -3556,6 +3566,22 @@
                             <span style="font-size:0.85rem; color:#cbd5e1;" data-i18n="settings.auto_bots">Automatický tah botů (AI):</span>
 
                             <input id="settings-autobots-chk" type="checkbox" checked onchange="PRS_App.toggleAutoBots(this.checked)" style="transform:scale(1.2); cursor:pointer;" />
+
+                        </div>
+
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; border-top:1px solid rgba(255,255,255,0.08); padding-top:0.5rem;">
+
+                            <span style="font-size:0.85rem; color:#cbd5e1;" data-i18n="settings.instant_bots">Okamžité tahy botů (bez čekání):</span>
+
+                            <input id="settings-instant-bots-chk" type="checkbox" onchange="PRS_App.toggleInstantBots(this.checked)" style="transform:scale(1.2); cursor:pointer;" />
+
+                        </div>
+
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; border-top:1px solid rgba(255,255,255,0.08); padding-top:0.5rem;">
+
+                            <span style="font-size:0.85rem; color:#cbd5e1;" data-i18n="settings.auto_end_turn">Automaticky ukončit prázdný tah:</span>
+
+                            <input id="settings-auto-end-chk" type="checkbox" checked onchange="PRS_App.toggleAutoEndTurn(this.checked)" style="transform:scale(1.2); cursor:pointer;" />
 
                         </div>
 
